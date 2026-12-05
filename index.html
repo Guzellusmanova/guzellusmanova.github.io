@@ -77,7 +77,7 @@
     letter-spacing:0.04em;
     text-transform:uppercase;
     padding:15px 28px;
-    border-radius:999px;
+    border-radius:6px;
     border:none;
     cursor:pointer;
     position:relative;
@@ -128,128 +128,90 @@
 
   /* ===== HERO ===== */
   .hero{
-    position:relative;
-    display:flex;flex-direction:column;
-    background:#050409;
-    padding-top:74px;
+    --hero-background:#1c111b;
+    position:relative;isolation:isolate;overflow:hidden;
+    background:var(--hero-background);
   }
   .hero-photo{
-    position:relative;
-    width:100%;
-    aspect-ratio:1086/1448;
-    overflow:hidden;
+    position:absolute;z-index:-1;top:0;left:50%;transform:translateX(-50%);
+    width:min(100%,560px);aspect-ratio:709/943;
+    overflow:hidden;pointer-events:none;
   }
   .hero-photo img{
-    width:100%;height:100%;object-fit:cover;
-    object-position:50% 50%;
+    position:absolute;top:-31.495%;width:100%;height:auto;
   }
-  .hero-bottom{display:flex;flex-direction:column;}
-  .hero-stats{
-    display:flex;gap:32px;flex-wrap:wrap;
-    padding:22px 24px;
-    background:var(--void);
-    border-top:1px solid var(--line);
+  .hero-photo::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(to bottom, rgba(28,17,27,.56) 0%, transparent 26%, transparent 44%, rgba(28,17,27,.52) 64%, var(--hero-background) 96%);
   }
-  .stat-num{
-    font-family:'Unbounded';font-weight:800;
-    font-size:26px;color:var(--pink-bright);
-    display:block;
-    font-variant-numeric:tabular-nums;
+  .hero-shell{
+    max-width:1180px;margin:0 auto;
+    padding:clamp(236px,80vw,420px) clamp(20px,5vw,46px) 25px;
   }
-  .stat-label{font-size:12px;color:var(--muted);letter-spacing:0.03em;max-width:170px;line-height:1.3;margin-top:4px;}
-  .hero-actions{
-    display:flex;flex-wrap:wrap;gap:14px;
-    padding:28px 24px 34px;
-    background:var(--void);
+  .hero-title{
+    font-size:clamp(26px,8.35vw,48px);font-weight:800;line-height:1.04;
+    text-transform:none;letter-spacing:-.036em;color:var(--ink);
   }
-  @media(max-width:479px){
-    .hero-actions{flex-direction:column;}
-    .hero-actions .btn{width:100%;}
-  }
-  @media(min-width:900px){
-    .hero{
-      display:block;
-      min-height:auto;
-      overflow:hidden;
-      padding:64px 24px 0;
-    }
-    .hero-photo{
-      position:relative;
-      width:auto;height:min(84svh,860px);
-      aspect-ratio:1086/1448;
-      margin:0 auto;
-      border-radius:18px;
-      box-shadow:0 40px 80px -30px rgba(0,0,0,0.6);
-    }
-    .hero-photo img{object-position:50% 50%;}
-    .hero-bottom{
-      display:flex;flex-direction:row;align-items:center;justify-content:center;
-      flex-wrap:wrap;
-      max-width:900px;
-      margin:0 auto;
-      padding:36px 24px;
-      gap:48px;
-    }
-    .hero-stats{
-      background:none;
-      border:none;
-      padding:0;
-      gap:0;
-    }
-    .hero-stats > div{
-      padding:0 40px;
-      border-left:1px solid var(--line);
-    }
-    .hero-stats > div:first-child{
-      padding-left:0;border-left:none;
-    }
-    .hero-actions{background:none;padding:0;}
-  }
-
-  @media(prefers-reduced-motion:no-preference){
-    @keyframes heroPhotoIn{from{opacity:0;transform:scale(1.06);}to{opacity:1;transform:scale(1);}}
-    @keyframes heroBottomIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
-    .hero-photo img{animation:heroPhotoIn 1.1s cubic-bezier(.16,.84,.44,1) both;}
-    .hero-bottom{animation:heroBottomIn .9s cubic-bezier(.16,.84,.44,1) .3s both;}
-  }
-
+  .hero-title span{display:block;color:var(--pink-bright);}
   .hero-tagline{
-    font-size:14px;font-weight:600;line-height:1.55;color:var(--ink);
-    padding:22px 24px 18px;max-width:480px;
+    max-width:38ch;margin-top:22px;color:var(--ink);
+    font-size:clamp(14px,3.8vw,16px);font-weight:600;line-height:1.55;
   }
-  @media(min-width:900px){
-    .hero-tagline{flex-basis:100%;text-align:center;max-width:640px;margin:0 auto 4px;padding:0;font-size:15px;}
+  .hero-actions{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;margin-top:24px;
   }
-
-  .hero-photo-cta{
-    position:absolute;z-index:3;
-    left:5%;top:80%;max-width:56%;
-    display:flex;align-items:center;gap:9px;
-    background:rgba(5,4,9,0.7);
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    border:1px solid var(--pink-dim);border-radius:13px;
-    padding:11px 13px;
-    box-shadow:0 0 0 1px rgba(232,87,141,0.12), 0 10px 24px -10px rgba(232,87,141,0.45);
-    transition:border-color .25s, transform .25s, box-shadow .25s;
+  .hero-actions .btn{
+    justify-content:space-between;min-height:44px;padding:12px 14px;
+    text-transform:none;text-align:left;letter-spacing:0;font-size:13px;
   }
-  .hero-photo-cta:hover{border-color:var(--pink);transform:translateY(-2px);box-shadow:0 0 0 1px rgba(232,87,141,0.28), 0 14px 30px -10px rgba(232,87,141,0.6);}
-  .hero-photo-cta-icon{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pink);color:#180810;display:flex;align-items:center;justify-content:center;font-size:12px;}
-  .hero-photo-cta-txt{min-width:0;}
-  .hero-photo-cta-label{display:block;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px;white-space:nowrap;}
-  .hero-photo-cta-title{display:block;font-family:'Unbounded';font-weight:700;font-size:11.5px;color:var(--ink);line-height:1.25;}
-  .hero-photo-cta-arrow{margin-left:auto;color:var(--pink-bright);font-size:14px;flex:none;}
-  @media(min-width:480px){
-    .hero-photo-cta{left:6%;max-width:50%;padding:13px 16px;gap:11px;}
-    .hero-photo-cta-icon{width:32px;height:32px;font-size:13px;}
-    .hero-photo-cta-label{font-size:10px;}
-    .hero-photo-cta-title{font-size:13px;}
+  .hero-actions .btn-neon{grid-column:1/-1;}
+  .hero-actions .btn-ghost{border-color:#795363;}
+  .hero-actions .btn span,.hero-channel-arrow{flex:none;font-size:16px;line-height:1;}
+  .hero-bottom{
+    display:grid;gap:15px;margin-top:29px;padding-top:18px;
+    border-top:1px solid #6e485b;
   }
-  @media(min-width:900px){
-    .hero-photo-cta{left:5.5%;top:78%;max-width:34%;padding:16px 19px;gap:13px;border-radius:15px;}
-    .hero-photo-cta-icon{width:38px;height:38px;font-size:15px;}
-    .hero-photo-cta-label{font-size:10.5px;}
-    .hero-photo-cta-title{font-size:14.5px;}
-    .hero-photo-cta-arrow{font-size:17px;}
+  .hero-stats{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);
+    gap:14px;
+  }
+  .hero-stats > div + div{border-left:1px solid #6e485b;padding-left:14px;}
+  .stat-num{
+    display:block;font-family:'Unbounded',sans-serif;font-weight:800;
+    font-size:clamp(20px,6.1vw,30px);color:var(--pink-bright);
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .stat-label{display:block;font-size:12px;color:var(--muted);line-height:1.4;margin-top:4px;}
+  .hero-channel{
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
+    min-height:44px;padding-top:10px;border-top:1px solid #6e485b;
+  }
+  .hero-channel-title{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--pink-bright);}
+  .hero-channel-label{font-size:11px;color:var(--muted);}
+  .hero-channel-arrow{color:var(--pink-bright);}
+  .hero :focus-visible{outline:2px solid var(--pink-bright);outline-offset:3px;}
+  @media(min-width:860px){
+    #mainNav .nav-cta{padding:9px 0;background:transparent;color:var(--ink);box-shadow:none;text-transform:none;}
+    #mainNav .nav-cta::after{content:"↗";color:var(--pink-bright);}
+    .hero-photo{left:auto;right:0;transform:none;width:min(67%,910px);}
+    .hero-photo::after{
+      background:
+        linear-gradient(to right,var(--hero-background),rgba(28,17,27,.92) 12%,rgba(28,17,27,.55) 34%,transparent 68%),
+        linear-gradient(to bottom,rgba(28,17,27,.58),transparent 25%,transparent 60%,var(--hero-background) 95%);
+    }
+    .hero-shell{padding:clamp(158px,16vw,244px) clamp(40px,6vw,80px) 54px;}
+    .hero-title{font-size:clamp(42px,5.75vw,75px);}
+    .hero-tagline{font-size:17px;}
+    .hero-actions{display:flex;flex-wrap:wrap;max-width:540px;gap:11px;margin-top:30px;}
+    .hero-actions .btn{min-width:145px;padding:13px 15px;}
+    .hero-actions .btn-neon{min-width:212px;}
+    .hero-actions .hero-about{flex-basis:100%;width:fit-content;min-width:0;flex-grow:0;justify-content:flex-start;padding-inline:0;border:0;margin-right:75%;}
+    .hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-top:34px;padding-top:22px;}
+    .hero-stats{gap:26px;}
+    .hero-stats > div + div{padding-left:26px;}
+    .hero-channel{display:grid;grid-template-columns:auto 16px;gap:3px 8px;padding:0;border:0;}
+    .hero-channel-label{grid-column:1/-1;grid-row:1;text-transform:uppercase;letter-spacing:.07em;}
   }
 
   /* ===== SCROLL REVEAL ===== */
@@ -460,8 +422,19 @@
 
   /* ===== PRICING ===== */
   .pricing{background:var(--void);}
-  .price-grid{display:grid;grid-template-columns:1fr;gap:24px;}
-  @media(min-width:760px){.price-grid{grid-template-columns:repeat(3,1fr);}}
+  .pricing,.price-card,.apply{scroll-margin-top:84px;}
+  .price-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;}
+  @media(min-width:760px){
+    .price-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
+  }
+  @media(max-width:479px){
+    .pricing .wrap,.apply .wrap{padding-inline:20px;}
+    .pricing .price-card{padding:24px 20px;}
+    .pricing .price-name{font-size:clamp(17px,5.3vw,22px);line-height:1.28;}
+    .pricing .price-value{font-size:clamp(23px,6.6vw,30px);}
+    .pricing .price-card .btn{min-height:48px;padding-inline:14px;}
+    .apply .apply-field :is(input,select,textarea){font-size:16px;}
+  }
   .price-card{
     background:var(--panel-2);
     border:1px solid var(--line);
@@ -579,6 +552,28 @@
     font-size:12px;color:var(--muted);
   }
   .cases-cta{text-align:center;}
+  .toy-result{
+    display:grid;gap:15px;align-items:center;margin-bottom:30px;
+    padding:clamp(16px,3vw,26px);border-left:2px solid var(--pink);
+    background:linear-gradient(95deg,rgba(232,87,141,.13),rgba(232,87,141,.035));
+    border-radius:0 6px 6px 0;
+  }
+  .toy-result h3{
+    font-size:clamp(15px,2.1vw,20px);line-height:1.35;text-transform:none;
+  }
+  .toy-result dl{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+    gap:10px;margin:0;
+  }
+  .toy-result dl div + div{border-left:1px solid var(--pink-dim);padding-left:12px;}
+  .toy-result dt{
+    color:var(--pink-bright);font-family:'Unbounded',sans-serif;
+    font-size:clamp(16px,5.1vw,29px);font-weight:800;line-height:1.2;white-space:nowrap;
+  }
+  .toy-result dd{margin:5px 0 0;color:var(--muted);font-size:clamp(11px,3vw,14px);line-height:1.35;}
+  @media(max-width:359px){.toy-result dl{grid-template-columns:minmax(0,.75fr) minmax(0,1.35fr);}}
+  @media(min-width:760px){.toy-result{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:26px;}}
+
 
   .case-card{padding:0;overflow:hidden;}
   .case-card-head{
@@ -670,10 +665,102 @@
     transition:bottom .5s cubic-bezier(.16,.84,.44,1);
   }
   .cookie-banner.show{bottom:20px;}
+  @media(max-width:479px){
+    .cookie-banner{padding:12px;gap:10px;}
+    .cookie-banner p{min-width:0;}
+    .cookie-banner .btn{min-height:44px;padding-inline:14px;}
+  }
   .cookie-banner p{font-size:13px;color:var(--muted);line-height:1.5;flex:1;min-width:200px;}
   .cookie-banner a{color:var(--pink-bright);}
   .cookie-banner .btn{padding:10px 22px;font-size:12px;flex:none;}
   .foot-copy{font-size:12.5px;color:var(--muted);opacity:0.7;}
+  #cases{scroll-margin-top:88px;}
+  #cases .section-head{margin-bottom:clamp(20px,4vw,36px);}
+  .proof-gallery{margin:0 0 clamp(32px,5vw,58px);}
+  .proof-tabs{
+    display:flex;gap:clamp(11px,3vw,34px);
+    border-bottom:1px solid var(--line);margin-bottom:16px;
+  }
+  .proof-tab,.proof-arrow,.proof-close{font:inherit;cursor:pointer;color:inherit;}
+  .proof-tab{
+    position:relative;min-height:44px;border:0;padding:7px 0;
+    background:none;color:var(--muted);
+    white-space:nowrap;font-size:clamp(11px,3.35vw,15px);font-weight:750;
+  }
+  .proof-tab[aria-selected="true"]{color:var(--pink-bright);}
+  .proof-tab[aria-selected="true"]::after{
+    content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--pink);
+  }
+  .proof-gallery :focus-visible,.proof-dialog :focus-visible{
+    outline:2px solid var(--pink-bright);outline-offset:3px;
+  }
+  .proof-panel[hidden]{display:none;}
+  .proof-track{
+    display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:16px;
+    align-items:start;overflow-x:auto;scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+  }
+  .proof-track::-webkit-scrollbar{display:none;}
+  .proof-card{
+    display:grid;gap:12px;scroll-snap-align:start;
+    min-width:0;padding:0;border:0;background:transparent;
+    color:inherit;text-align:left;font:inherit;cursor:zoom-in;
+  }
+  .proof-card:focus-visible{outline-offset:-2px;}
+  .proof-image{
+    display:grid;place-items:start center;
+    width:100%;min-width:0;min-height:0;
+  }
+  .proof-image img{
+    display:block;width:auto;height:auto;max-height:340px;max-width:100%;
+    border-radius:5px;object-fit:contain;
+  }
+  .proof-caption{display:flex;flex-direction:column;gap:4px;}
+  .proof-caption strong{font-family:'Unbounded',sans-serif;font-size:15px;color:var(--pink-bright);line-height:1.55;}
+  .proof-caption span{color:var(--muted);font-size:13px;}
+  .proof-caption strong .proof-metric{
+    display:block;font-family:'Unbounded',sans-serif;font-size:clamp(22px,6.1vw,36px);
+    font-weight:800;line-height:1.12;letter-spacing:-.05em;color:inherit;
+    white-space:nowrap;
+  }
+  .proof-caption strong .proof-metric-label{display:block;color:inherit;font-weight:650;}
+  .proof-panel[data-kind="reels"] .proof-card{
+    grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);align-items:center;
+  }
+  .proof-panel[data-kind="reels"] .proof-image{grid-column:2;grid-row:1;place-items:center;}
+  .proof-panel[data-kind="reels"] .proof-caption{grid-column:1;grid-row:1;}
+  .proof-panel[data-kind="reels"] .proof-caption > span{margin-top:7px;line-height:1.4;}
+  .proof-panel[data-kind="reels"] .proof-image img{max-height:clamp(240px,78vw,330px);}
+  .proof-panel:not([data-kind="reels"]) .proof-image img{max-height:270px;}
+  .proof-controls{display:flex;justify-content:flex-end;align-items:center;gap:7px;margin-top:8px;}
+  .proof-arrow{
+    width:44px;height:44px;padding:0;border:0;background:transparent;
+    font-size:22px;color:var(--pink-bright);
+  }
+  .proof-arrow:disabled{opacity:.34;cursor:default;}
+  .proof-close{
+    display:grid;place-items:center;width:44px;height:44px;
+    border-radius:6px;border:1px solid #5e3046;background:var(--void);
+  }
+  .proof-dialog{
+    margin:auto;max-width:min(920px,94vw);max-height:92dvh;
+    padding:12px;border:1px solid var(--line);border-radius:12px;
+    background:var(--panel);color:var(--ink);
+  }
+  .proof-dialog::backdrop{background:rgba(5,4,9,.88);}
+  .proof-dialog img{width:auto;height:auto;max-width:100%;max-height:calc(92dvh - 74px);margin:0 auto;object-fit:contain;}
+  .proof-close{margin:0 0 8px auto;font-size:23px;}
+  @media(min-width:650px){
+    .proof-track{grid-auto-columns:calc((100% - 24px)/2);gap:24px;}
+  }
+  @media(min-width:1040px){
+    .proof-track{grid-auto-columns:calc((100% - 48px)/3);}
+    .proof-panel[data-kind="reels"] .proof-card{grid-template-columns:1fr;align-items:start;}
+    .proof-panel[data-kind="reels"] .proof-image{grid-column:1;grid-row:1;min-height:340px;}
+    .proof-panel[data-kind="reels"] .proof-caption{grid-column:1;grid-row:2;}
+    .proof-panel:not([data-kind="reels"]) .proof-image{min-height:235px;place-items:center;}
+  }
+  #cookieBanner{display:none!important;}
 </style>
 </head>
 <body>
@@ -688,33 +775,32 @@
 
 <header class="hero">
   <div class="hero-photo">
-    <img src="assets/hero-main-v3.webp" alt="Гузель Усманова — эксперт по блогингу и созданию контента">
-    <a href="https://t.me/guzell_usmanova" target="_blank" rel="noopener" class="hero-photo-cta">
-      <span class="hero-photo-cta-icon">✈</span>
-      <span class="hero-photo-cta-txt">
-        <span class="hero-photo-cta-label">Бесплатный Telegram-канал</span>
-        <span class="hero-photo-cta-title">Снимай легко с Гузель</span>
-      </span>
-      <span class="hero-photo-cta-arrow">→</span>
-    </a>
+    <img src="assets/guzel-portrait-pink.jpeg" width="709" height="1536" fetchpriority="high" alt="Гузель Усманова в розовом свитере">
   </div>
-
-  <div class="hero-bottom">
-    <p class="hero-tagline">Эксперт по блогингу, проявленности и созданию контента, который хочется снимать, а людям хочется смотреть</p>
-    <div class="hero-stats">
-      <div>
-        <span class="stat-num" data-count="8" data-suffix=" лет">0</span>
-        <span class="stat-label">в онлайн-бизнесе</span>
-      </div>
-      <div>
-        <span class="stat-num" data-count="3000" data-suffix="">0</span>
-        <span class="stat-label">подписчиков за 2 месяца, без рекламы</span>
-      </div>
-    </div>
+  <div class="hero-shell">
+    <h1 class="hero-title">Эксперт по <span>блогингу</span></h1>
+    <p class="hero-tagline">проявленности и созданию контента, который хочется снимать, а людям хочется смотреть</p>
     <div class="hero-actions">
-      <a href="#about" class="btn">Обо мне</a>
-      <a href="#format" class="btn btn-ghost">Записаться на консультацию</a>
-      <a href="https://usmanova.online/quiz/index.html" target="_blank" rel="noopener" class="btn btn-neon">Тест: Какой ты блогер?</a>
+      <a href="#club" class="btn btn-neon">Клуб «Снимай легко» <span aria-hidden="true">↗</span></a>
+      <a href="#roast" class="btn btn-ghost">Прожарка <span aria-hidden="true">→</span></a>
+      <a href="#about" class="btn btn-ghost hero-about">Обо мне <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-bottom">
+      <div class="hero-stats">
+        <div>
+          <span class="stat-num" data-count="8" data-suffix=" лет">8 лет</span>
+          <span class="stat-label">в онлайн-бизнесе</span>
+        </div>
+        <div>
+          <span class="stat-num" data-count="4000" data-suffix="+">4&nbsp;000+</span>
+          <span class="stat-label">подписчиков за 4 месяца</span>
+        </div>
+      </div>
+      <a href="https://t.me/guzell_usmanova" target="_blank" rel="noopener" class="hero-channel">
+        <span class="hero-channel-title">ШАГ ВПЕРЁД</span>
+        <span class="hero-channel-arrow" aria-hidden="true">↗</span>
+        <span class="hero-channel-label">Бесплатный Telegram-канал</span>
+      </a>
     </div>
   </div>
 </header>
@@ -779,7 +865,7 @@
       <div class="eyebrow">Обо мне</div>
     </div>
 
-    <p class="about-highlight">Завела блог с нуля. На лёгком контенте, без душной экспертности, за 2 месяца набрала <span class="hl">3 000 подписчиков</span>.</p>
+    <p class="about-highlight">Завела блог с нуля. На лёгком контенте, без душной экспертности, за 4 месяца набрала <span class="hl">4 000+ подписчиков</span>.</p>
 
     <button class="about-toggle" id="aboutToggle">Нажми, чтобы узнать обо мне больше<span class="plus">+</span></button>
 
@@ -823,7 +909,7 @@
 <section class="feature">
   <div class="feature-grid">
     <div class="feature-photo img-reveal reveal">
-      <img src="assets/portrait.jpg" alt="Гузель Усманова, портрет">
+      <img src="assets/guzel-portrait-feature.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="Гузель Усманова в розовом свитере за столом">
     </div>
     <div class="feature-copy">
       <blockquote>Я боялась заявить о себе настоящей и пряталась под маской <span class="hl">«правильного эксперта»</span>.</blockquote>
@@ -860,21 +946,36 @@
       <div class="eyebrow">Форматы работы</div>
     </div>
     <div class="price-grid">
-      <div class="price-card">
-        <div class="price-tag">Быстрый старт</div>
-        <div class="price-name">Консультация</div>
-        <div class="price-value">5 000 ₽</div>
-        <p class="price-desc">За 60 минут решаем один конкретный запрос. Приходишь с проблемой, уходишь с готовым пошаговым планом действий.</p>
+      <div class="price-card featured" id="club">
+        <div class="price-name">Клуб «Снимай легко»</div>
+        <div class="price-value">3 500 ₽</div>
+        <p class="price-desc">Для тех, кто хочет свободно проявляться в блоге, перестать стесняться себя, загоняться из-за чужого мнения и выйти из вечного цикла «начала, бросила, снова начала». Здесь ты найдёшь свой формат, научишься легко вести блог и получишь мощную поддержку единомышленников.</p>
         <ul class="price-list">
-          <li>Понимание, что именно тормозит твой блог, где теряется вовлечение и почему люди проходят мимо</li>
-          <li>Полное избавление от каши в голове и страха сделать что-то неправильно</li>
-          <li>Текстовый файл с алгоритмом решения твоей проблемы, который останется у тебя</li>
-          <li>Неделя обратной связи и поддержки</li>
+          <li>Больше уверенности в себе, свободы перед камерой и смелости реализовывать свои идеи.</li>
+          <li>Понимание, о чём снимать, как привлекать внимание, набирать подписчиков и зарабатывать на блоге.</li>
+          <li>Постоянно пополняющаяся обучающая база, 20 готовых заданий по Reels с примерами и новые идеи каждую неделю.</li>
+          <li>Прямые эфиры со мной каждые две недели, разборы Reels, работа над ошибками и моя обратная связь.</li>
+          <li>Подкасты, приглашённые эксперты, челленджи и работа с внутренними загонами.</li>
+          <li>Тёплое комьюнити единомышленников, где тебя поддержат и помогут реализовать идеи.</li>
         </ul>
-        <a href="#apply" class="btn btn-ghost apply-link" data-tariff="Консультация">Записаться на консультацию</a>
+        <a href="https://web.tribute.tg/s/19PL" target="_blank" rel="noopener" class="btn">Вступить в клуб</a>
       </div>
 
-      <div class="price-card featured">
+      <div class="price-card" id="roast">
+        <div class="price-name">Прожарка</div>
+        <div class="price-value">3 000 ₽</div>
+        <p class="price-desc">Для тех, кто устал топтаться на месте, снимать контент без результата и не понимает, что делает не так. Честный разбор твоего блога без прикрас и воды. Покажу, где ты косячишь, чего в упор не замечаешь и что конкретно нужно изменить.</p>
+        <ul class="price-list">
+          <li>Понимание своих слепых зон и ошибок, которые мешают твоему блогу расти.</li>
+          <li>Разбор контента, заголовков, подачи и оформления блога.</li>
+          <li>Анализ твоих действий: действительно ли то, что ты сейчас делаешь, ведёт тебя к желаемому результату.</li>
+          <li>Конкретные рекомендации, что убрать, что изменить и на чём сосредоточиться.</li>
+          <li>Чёткий пошаговый план действий, чтобы перестать тратить время на то, что не работает.</li>
+        </ul>
+        <a href="#apply" class="btn btn-ghost apply-link" data-tariff="Прожарка">Хочу на прожарку</a>
+      </div>
+
+      <div class="price-card">
         <div class="price-tag">Глубокая работа</div>
         <div class="price-name">Личная работа</div>
         <div class="price-value">Предзапись</div>
@@ -912,6 +1013,145 @@
       <div class="eyebrow">Кейсы и отзывы</div>
       <h2 class="section-title">Результаты, <span class="hl">а не обещания</span></h2>
     </div>
+    <div class="proof-gallery">
+      <div class="proof-tabs" role="tablist" aria-label="Материалы о результатах">
+        <button type="button" class="proof-tab" id="proof-tab-reels" role="tab" aria-controls="proof-reels" aria-selected="true">Reels</button>
+<button type="button" class="proof-tab" id="proof-tab-growth" role="tab" aria-controls="proof-growth" aria-selected="false" tabindex=-1>Рост подписчиков</button>
+<button type="button" class="proof-tab" id="proof-tab-reviews" role="tab" aria-controls="proof-reviews" aria-selected="false" tabindex="-1" aria-label="Отзывы о клубе">Клуб</button>
+        <button type="button" class="proof-tab" id="proof-tab-roast" role="tab" aria-controls="proof-roast" aria-selected="false" tabindex="-1" aria-label="Отзывы о Прожарке">Прожарка</button>
+      </div>
+      <div class="proof-panel" id="proof-reels" data-kind="reels" role="tabpanel" aria-labelledby="proof-tab-reels">
+        <div class="proof-track" id="proof-track-reels">
+          <button type="button" class="proof-card" aria-label="Увеличить: 99 504 просмотра, 91 подписка с ролика">
+            <span class="proof-image"><img src="assets/results-gallery/reels-01.jpeg" alt="99 504 просмотра. 91 подписка с ролика" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong><span class="proof-metric">99 504</span> <span class="proof-metric-label">просмотра</span></strong><span>91 подписка с ролика</span></span>
+          </button>
+          <button type="button" class="proof-card" aria-label="Увеличить: 28 399 просмотров, 15 подписок с ролика">
+            <span class="proof-image"><img src="assets/results-gallery/reels-02.jpeg" alt="28 399 просмотров. 15 подписок с ролика" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong><span class="proof-metric">28 399</span> <span class="proof-metric-label">просмотров</span></strong><span>15 подписок с ролика</span></span>
+          </button>
+          <button type="button" class="proof-card" aria-label="Увеличить: 27 249 просмотров, 67 подписок с ролика">
+            <span class="proof-image"><img src="assets/results-gallery/reels-03.jpeg" alt="27 249 просмотров. 67 подписок с ролика" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong><span class="proof-metric">27 249</span> <span class="proof-metric-label">просмотров</span></strong><span>67 подписок с ролика</span></span>
+          </button>
+          <button type="button" class="proof-card" aria-label="Увеличить: 14 979 просмотров, 70 подписок с ролика">
+            <span class="proof-image"><img src="assets/results-gallery/reels-04.jpeg" alt="14 979 просмотров. 70 подписок с ролика" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong><span class="proof-metric">14 979</span> <span class="proof-metric-label">просмотров</span></strong><span>70 подписок с ролика</span></span>
+          </button>
+          <button type="button" class="proof-card" aria-label="Увеличить: 13 140 просмотров, 57 подписок с ролика">
+            <span class="proof-image"><img src="assets/results-gallery/reels-05.jpeg" alt="13 140 просмотров. 57 подписок с ролика" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong><span class="proof-metric">13 140</span> <span class="proof-metric-label">просмотров</span></strong><span>57 подписок с ролика</span></span>
+          </button>
+          <button type="button" class="proof-card" aria-label="Увеличить: 12 857 просмотров, 30 подписок с ролика">
+            <span class="proof-image"><img src="assets/results-gallery/reels-06.jpeg" alt="12 857 просмотров. 30 подписок с ролика" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong><span class="proof-metric">12 857</span> <span class="proof-metric-label">просмотров</span></strong><span>30 подписок с ролика</span></span>
+          </button>
+          <button type="button" class="proof-card" aria-label="Увеличить: 12 668 просмотров, 23 подписки с ролика">
+            <span class="proof-image"><img src="assets/results-gallery/reels-07.jpeg" alt="12 668 просмотров. 23 подписки с ролика" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong><span class="proof-metric">12 668</span> <span class="proof-metric-label">просмотров</span></strong><span>23 подписки с ролика</span></span>
+          </button>
+          <button type="button" class="proof-card" aria-label="Увеличить: 7 974 просмотра, 14 подписок с ролика">
+            <span class="proof-image"><img src="assets/results-gallery/reels-08.jpeg" alt="7 974 просмотра. 14 подписок с ролика" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong><span class="proof-metric">7 974</span> <span class="proof-metric-label">просмотра</span></strong><span>14 подписок с ролика</span></span>
+          </button>
+          <button type="button" class="proof-card" aria-label="Увеличить: 5 644 просмотра, 14 подписок с ролика">
+            <span class="proof-image"><img src="assets/results-gallery/reels-09.jpeg" alt="5 644 просмотра. 14 подписок с ролика" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong><span class="proof-metric">5 644</span> <span class="proof-metric-label">просмотра</span></strong><span>14 подписок с ролика</span></span>
+          </button>
+        </div>
+        <div class="proof-controls">
+          <button type="button" class="proof-arrow" data-direction="-1" aria-controls="proof-track-reels" aria-label="Предыдущий скриншот" disabled>←</button>
+          <button type="button" class="proof-arrow" data-direction="1" aria-controls="proof-track-reels" aria-label="Следующий скриншот">→</button>
+        </div>
+      </div>
+      <div class="proof-panel" id="proof-growth" data-kind="growth" role="tabpanel" aria-labelledby="proof-tab-growth" hidden>
+        <div class="proof-track" id="proof-track-growth">
+          <button type="button" class="proof-card" aria-label="Увеличить: +207 подписчиков, Барбара · за месяц">
+            <span class="proof-image"><img src="assets/results-gallery/growth-01.jpeg" alt="+207 подписчиков. Барбара · за месяц" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong>+207 подписчиков</strong><span>Барбара · за месяц</span></span>
+          </button>
+          <button type="button" class="proof-card" aria-label="Увеличить: +169 подписчиков, Земфира · за месяц">
+            <span class="proof-image"><img src="assets/results-gallery/growth-02.jpeg" alt="+169 подписчиков. Земфира · за месяц" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong>+169 подписчиков</strong><span>Земфира · за месяц</span></span>
+          </button>
+          <button type="button" class="proof-card" aria-label="Увеличить: +105 подписчиков, Ольга · за месяц">
+            <span class="proof-image"><img src="assets/results-gallery/growth-03.jpeg" alt="+105 подписчиков. Ольга · за месяц" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong>+105 подписчиков</strong><span>Ольга · за месяц</span></span>
+          </button>
+          <button type="button" class="proof-card" aria-label="Увеличить: +56 подписчиков, Дарья · за неделю">
+            <span class="proof-image"><img src="assets/results-gallery/growth-04.jpeg" alt="+56 подписчиков. Дарья · за неделю" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong>+56 подписчиков</strong><span>Дарья · за неделю</span></span>
+          </button>
+          <button type="button" class="proof-card" aria-label="Увеличить: +19 подписчиков, Надежда · до и после">
+            <span class="proof-image"><img src="assets/results-gallery/growth-05.jpeg" alt="+19 подписчиков. Надежда · до и после" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong>+19 подписчиков</strong><span>Надежда · до и после</span></span>
+          </button>
+        </div>
+        <div class="proof-controls">
+          <button type="button" class="proof-arrow" data-direction="-1" aria-controls="proof-track-growth" aria-label="Предыдущий скриншот" disabled>←</button>
+          <button type="button" class="proof-arrow" data-direction="1" aria-controls="proof-track-growth" aria-label="Следующий скриншот">→</button>
+        </div>
+      </div>
+      <div class="proof-panel" id="proof-reviews" data-kind="reviews" role="tabpanel" aria-labelledby="proof-tab-reviews" hidden>
+        <div class="proof-track" id="proof-track-reviews">
+          <button type="button" class="proof-card" aria-label="Увеличить: Дарья, О поддержке в работе над блогом">
+            <span class="proof-image"><img src="assets/results-gallery/reviews-01.jpeg" alt="Дарья. О поддержке в работе над блогом" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong>Дарья</strong><span>О поддержке в работе над блогом</span></span>
+          </button>
+          <button type="button" class="proof-card" aria-label="Увеличить: Барбара, Об атмосфере и поддержке в клубе">
+            <span class="proof-image"><img src="assets/results-gallery/reviews-02.jpeg" alt="Барбара. Об атмосфере и поддержке в клубе" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong>Барбара</strong><span>Об атмосфере и поддержке в клубе</span></span>
+          </button>
+          <button type="button" class="proof-card" aria-label="Увеличить: Диана, Как переделала Reels по совету Гузель">
+            <span class="proof-image"><img src="assets/results-gallery/reviews-03.jpeg" alt="Диана. Как переделала Reels по совету Гузель" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong>Диана</strong><span>Как переделала Reels по совету Гузель</span></span>
+          </button>
+          <button type="button" class="proof-card" aria-label="Увеличить: Земфира, О подписчиках и заработке">
+            <span class="proof-image"><img src="assets/results-gallery/reviews-04.jpeg" alt="Земфира. О подписчиках и заработке" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong>Земфира</strong><span>О подписчиках и заработке</span></span>
+          </button>
+          <button type="button" class="proof-card" aria-label="Увеличить: Барбара, 1 500 просмотров нового Reels">
+            <span class="proof-image"><img src="assets/results-gallery/reviews-05.jpeg" alt="Барбара. 1 500 просмотров нового Reels" width="998" height="733" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong>Барбара</strong><span>1 500 просмотров нового Reels</span></span>
+          </button>
+        </div>
+        <div class="proof-controls">
+          <button type="button" class="proof-arrow" data-direction="-1" aria-controls="proof-track-reviews" aria-label="Предыдущий скриншот" disabled>←</button>
+          <button type="button" class="proof-arrow" data-direction="1" aria-controls="proof-track-reviews" aria-label="Следующий скриншот">→</button>
+        </div>
+      </div>
+      <div class="proof-panel" id="proof-roast" data-kind="reviews" role="tabpanel" aria-labelledby="proof-tab-roast" hidden>
+        <div class="proof-track" id="proof-track-roast">
+          <button type="button" class="proof-card" aria-label="Увеличить: Ольга, Разбор помог разложить всё по полочкам">
+            <span class="proof-image"><img src="assets/results-gallery/roast-01.jpeg" alt="Ольга. Разбор помог разложить всё по полочкам" width="835" height="571" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong>Ольга</strong><span>Разбор помог разложить всё по полочкам</span></span>
+          </button>
+          <button type="button" class="proof-card" aria-label="Увеличить: Отзыв о Прожарке, Советы и вдохновение снимать Reels">
+            <span class="proof-image"><img src="assets/results-gallery/roast-02.jpeg" alt="Отзыв о Прожарке. Советы и вдохновение снимать Reels" width="893" height="715" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong>Отзыв о Прожарке</strong><span>Советы и вдохновение снимать Reels</span></span>
+          </button>
+          <button type="button" class="proof-card" aria-label="Увеличить: Надежда, Поняла, что мешало и как это исправить">
+            <span class="proof-image"><img src="assets/results-gallery/roast-03.jpeg" alt="Надежда. Поняла, что мешало и как это исправить" width="1170" height="881" loading="lazy" decoding="async"></span>
+            <span class="proof-caption"><strong>Надежда</strong><span>Поняла, что мешало и как это исправить</span></span>
+          </button>
+        </div>
+        <div class="proof-controls">
+          <button type="button" class="proof-arrow" data-direction="-1" aria-controls="proof-track-roast" aria-label="Предыдущий скриншот" disabled>←</button>
+          <button type="button" class="proof-arrow" data-direction="1" aria-controls="proof-track-roast" aria-label="Следующий скриншот">→</button>
+        </div>
+      </div>
+    </div>
+    <dialog class="proof-dialog" aria-label="Увеличенный скриншот">
+      <button type="button" class="proof-close" aria-label="Закрыть">×</button>
+      <img alt="">
+    </dialog>
+    <article class="toy-result" aria-labelledby="toy-result-title">
+      <h3 id="toy-result-title">Блог мастера игрушек</h3>
+      <dl>
+        <div><dt>159</dt><dd>подписчиков с Reels</dd></div>
+        <div><dt>159&nbsp;000&nbsp;₽</dt><dd>заработано</dd></div>
+      </dl>
+    </article>
     <div class="cases-grid">
       <div class="case-card reveal">
         <button class="case-card-head" onclick="toggleHomeCase(this)">
@@ -1037,7 +1277,7 @@
       <div class="apply-field">
         <label for="applyTariff">Формат работы</label>
         <select id="applyTariff" name="tariff">
-          <option>Консультация</option>
+          <option>Прожарка</option>
           <option>Личная работа</option>
           <option>Практикум «Минимани»</option>
         </select>
@@ -1067,7 +1307,7 @@
       <span class="free-channel-icon">✈</span>
       <span>
         <span class="free-channel-label">Бесплатный Telegram-канал</span>
-        <span class="free-channel-title">Снимай легко с Гузель</span>
+        <span class="free-channel-title">ШАГ ВПЕРЁД</span>
       </span>
       <span class="free-channel-arrow">→</span>
     </a>
@@ -1295,5 +1535,88 @@
   }
 </script>
 
+<script>
+(() => {
+  const gallery = document.querySelector('.proof-gallery');
+  const dialog = document.querySelector('.proof-dialog');
+  if (!gallery || !dialog) return;
+
+  const tabs = [...gallery.querySelectorAll('.proof-tab')];
+  const panels = [...gallery.querySelectorAll('.proof-panel')];
+  const dialogImage = dialog.querySelector('img');
+  const closeButton = dialog.querySelector('.proof-close');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let lastCard;
+
+  function activate(index, focus = false) {
+    tabs.forEach((tab, position) => {
+      const active = position === index;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[position].hidden = !active;
+    });
+    if (focus) tabs[index].focus();
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activate(index));
+    tab.addEventListener('keydown', event => {
+      const destinations = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      };
+      if (!Object.hasOwn(destinations, event.key)) return;
+      event.preventDefault();
+      activate(destinations[event.key], true);
+    });
+  });
+
+  panels.forEach(panel => {
+    const track = panel.querySelector('.proof-track');
+    const previous = panel.querySelector('[data-direction="-1"]');
+    const next = panel.querySelector('[data-direction="1"]');
+
+    function updateArrows() {
+      previous.disabled = track.scrollLeft < 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    }
+
+    panel.querySelectorAll('.proof-arrow').forEach(button => {
+      button.addEventListener('click', () => {
+        const card = track.firstElementChild;
+        const gap = parseFloat(getComputedStyle(track).columnGap);
+        track.scrollBy({
+          left: Number(button.dataset.direction) * (card.getBoundingClientRect().width + gap),
+          behavior: reduceMotion.matches ? 'instant' : 'smooth'
+        });
+      });
+    });
+
+    track.addEventListener('scroll', updateArrows, { passive: true });
+    new ResizeObserver(updateArrows).observe(track);
+  });
+
+  gallery.addEventListener('click', event => {
+    const card = event.target.closest('.proof-card');
+    if (!card || dialog.open) return;
+    const image = card.querySelector('img');
+    lastCard = card;
+    dialogImage.src = image.src;
+    dialogImage.alt = image.alt;
+    dialog.showModal();
+    closeButton.focus();
+  });
+  closeButton.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    dialogImage.removeAttribute('src');
+    lastCard?.focus();
+  });
+})();
+</script>
 </body>
 </html>

@@ -1042,7 +1042,7 @@
           <span class="svc-chev" aria-hidden="true"></span>
         </button>
         <div class="svc-actions">
-          <a href="#apply" class="btn btn-ghost svc-btn apply-link" data-tariff="Прожарка">Хочу на прожарку · 3 000 ₽</a>
+          <a href="https://t.me/guzellusmanova" target="_blank" rel="noopener" class="btn btn-ghost svc-btn">Хочу на прожарку · 3 000 ₽</a>
         </div>
         <div class="svc-body" id="svc-body-roast">
           <div class="svc-body-inner">
@@ -1068,7 +1068,7 @@
           <span class="svc-chev" aria-hidden="true"></span>
         </button>
         <div class="svc-actions">
-          <a href="#apply" class="btn btn-ghost svc-btn apply-link" data-tariff="Глубокий аудит">Записаться · 10 000 ₽</a>
+          <a href="https://t.me/guzellusmanova" target="_blank" rel="noopener" class="btn btn-ghost svc-btn">Записаться · 10 000 ₽</a>
         </div>
         <div class="svc-body" id="svc-body-audit">
           <div class="svc-body-inner">
@@ -1098,7 +1098,7 @@
           <span class="svc-chev" aria-hidden="true"></span>
         </button>
         <div class="svc-actions">
-          <a href="#apply" class="btn btn-ghost svc-btn apply-link" data-tariff="Личная работа">Предзапись</a>
+          <a href="https://t.me/guzellusmanova" target="_blank" rel="noopener" class="btn btn-ghost svc-btn">Предзапись</a>
         </div>
         <div class="svc-body" id="svc-body-personal">
           <div class="svc-body-inner">
@@ -1436,7 +1436,7 @@
       <div class="apply-success-t">Заявка отправлена</div>
       <div class="apply-success-d">Гузель получила её и свяжется с тобой в ближайшее время.</div>
     </div>
-    <p class="apply-note" id="applyError" style="display:none;">Не получилось отправить заявку. Попробуй ещё раз или напиши напрямую в <a href="https://t.me/guzell_usmanova" target="_blank" rel="noopener">канал Гузель</a>.</p>
+    <p class="apply-note" id="applyError" style="display:none;">Не получилось отправить заявку. Попробуй ещё раз или напиши напрямую в <a href="https://t.me/guzellusmanova" target="_blank" rel="noopener">личный Telegram Гузель</a>.</p>
   </div>
 </section>
 
@@ -1535,18 +1535,6 @@
     window.addEventListener('hashchange',openFromHash);
     openFromHash();
   })();
-
-  document.querySelectorAll('.apply-link').forEach(link=>{
-    link.addEventListener('click', ()=>{
-      const tariff = link.dataset.tariff;
-      const select = document.getElementById('applyTariff');
-      if(select && tariff){
-        [...select.options].forEach(opt=>{
-          if(opt.value === tariff || opt.textContent.trim() === tariff){ select.value = opt.value || opt.textContent; }
-        });
-      }
-    });
-  });
 
   const applyForm = document.getElementById('applyForm');
   if(applyForm){

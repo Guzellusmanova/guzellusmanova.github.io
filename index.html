@@ -193,7 +193,7 @@
   .hero :focus-visible{outline:2px solid var(--pink-bright);outline-offset:3px;}
   @media(min-width:860px){
     #mainNav .nav-cta{padding:9px 0;background:transparent;color:var(--ink);box-shadow:none;text-transform:none;}
-    #mainNav .nav-cta::after{content:"↗";color:var(--pink-bright);}
+    #mainNav .nav-cta::after{content:"→";color:var(--pink-bright);}
     .hero-photo{left:auto;right:0;transform:none;width:min(67%,910px);}
     .hero-photo::after{
       background:
@@ -419,6 +419,59 @@
     font-size:clamp(22px,3.4vw,36px);line-height:1.35;max-width:840px;color:var(--ink);
   }
   .method-quote .hl{color:var(--pink);}
+
+  /* ===== SERVICES (compact accordion) ===== */
+  .svc-list{display:flex;flex-direction:column;gap:12px;max-width:860px;}
+  .svc-item{
+    background:var(--panel-2);border:1px solid var(--line);border-radius:20px;
+    scroll-margin-top:84px;transition:border-color .25s;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"head actions" "body body";
+    align-items:center;
+  }
+  .svc-item:hover,.svc-item.open{border-color:var(--pink-dim);}
+  .svc-item.featured{border-color:var(--pink);background:linear-gradient(180deg, rgba(232,87,141,0.12), var(--panel-2) 70%);}
+  .svc-head{
+    grid-area:head;width:100%;background:none;border:0;cursor:pointer;text-align:left;color:var(--ink);
+    display:flex;align-items:center;gap:16px;padding:22px 8px 22px 24px;font:inherit;text-transform:none;letter-spacing:0;
+  }
+  .svc-main{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1;}
+  .svc-tag{
+    align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--pink-bright);border:1px solid var(--pink-dim);border-radius:999px;padding:4px 11px;margin-bottom:2px;
+  }
+  .svc-name{font-family:'Unbounded';font-weight:700;font-size:clamp(16px,2vw,19px);line-height:1.3;}
+  .svc-line{color:var(--muted);font-size:14.5px;line-height:1.5;}
+  .svc-chev{
+    flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);position:relative;
+    transition:transform .35s ease,border-color .3s;
+  }
+  .svc-chev::before{
+    content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;
+    background:var(--pink);transform:translate(-50%,-50%);
+  }
+  .svc-chev::after{
+    content:"";position:absolute;left:50%;top:50%;width:1.6px;height:12px;
+    background:var(--pink);transform:translate(-50%,-50%);transition:opacity .25s;
+  }
+  .svc-item.open .svc-chev{border-color:var(--pink);}
+  .svc-item.open .svc-chev::after{opacity:0;}
+  .svc-actions{grid-area:actions;padding:0 24px 0 8px;width:280px;}
+  .svc-actions .svc-btn{width:100%;justify-content:center;}
+  .svc-btn{white-space:nowrap;min-height:46px;padding:12px 22px;font-size:12.5px;}
+  .svc-body{grid-area:body;max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,.84,.44,1);}
+  .svc-body-inner{padding:2px 24px 26px;border-top:1px solid var(--line);margin:0 24px;padding-inline:0;padding-top:20px;}
+  .svc-desc{color:var(--muted);font-size:14.5px;line-height:1.7;margin-bottom:16px;}
+  .svc-body .price-list{margin-bottom:8px;}
+  .svc-note{color:var(--ink);opacity:.85;font-size:14px;line-height:1.65;margin-top:14px;}
+  .svc-body .price-quiz-link{margin:18px 0 0;}
+  @media(max-width:640px){
+    .svc-item{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "actions" "body";}
+    .svc-head{padding:20px 18px 14px 20px;align-items:flex-start;}
+    .svc-actions{padding:0 20px 20px;width:auto;}
+    .svc-btn{width:100%;justify-content:center;}
+    .svc-body-inner{margin:0 20px;}
+  }
+  @media(prefers-reduced-motion:reduce){.svc-body,.svc-chev{transition:none;}}
 
   /* ===== PRICING ===== */
   .pricing{background:var(--void);}
@@ -781,7 +834,7 @@
     <h1 class="hero-title">Эксперт по <span>блогингу</span></h1>
     <p class="hero-tagline">проявленности и созданию контента, который хочется снимать, а людям хочется смотреть</p>
     <div class="hero-actions">
-      <a href="#club" class="btn btn-neon">Клуб «Снимай легко» <span aria-hidden="true">↗</span></a>
+      <a href="#club" class="btn btn-neon">Клуб «Снимай легко» <span aria-hidden="true">→</span></a>
       <a href="#roast" class="btn btn-ghost">Прожарка <span aria-hidden="true">→</span></a>
       <a href="#about" class="btn btn-ghost hero-about">Обо мне <span aria-hidden="true">→</span></a>
     </div>
@@ -798,214 +851,12 @@
       </div>
       <a href="https://t.me/guzell_usmanova" target="_blank" rel="noopener" class="hero-channel">
         <span class="hero-channel-title">ШАГ ВПЕРЁД</span>
-        <span class="hero-channel-arrow" aria-hidden="true">↗</span>
+        <span class="hero-channel-arrow" aria-hidden="true">→</span>
         <span class="hero-channel-label">Бесплатный Telegram-канал</span>
       </a>
     </div>
   </div>
 </header>
-
-<section class="final">
-  <div class="wrap">
-    <h2>Тебе не нужно <span class="hl">становиться идеальной</span>, чтобы иметь право проявляться</h2>
-    <p>Именно твоя неидеальность делает тебя уникальной и настоящей.</p>
-  </div>
-</section>
-
-<section class="help">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">С чем ко мне можно прийти</div>
-      <h2 class="section-title">Если узнаёшь <span class="hl">себя:</span></h2>
-    </div>
-    <div class="acc" id="accordion">
-      <div class="acc-item open">
-        <button class="acc-q">Не понимаю, о чём вести блог<span class="plus">+</span></button>
-        <div class="acc-a"><p>Помогу найти центральную тему и то самое ядро, вокруг которого можно строить контент, а не каждый раз придумывать себя заново.</p></div>
-      </div>
-      <div class="acc-item">
-        <button class="acc-q">Не понимаю, что снимать<span class="plus">+</span></button>
-        <div class="acc-a"><p>Разберём твою личность, опыт, интересы и сильные стороны и переведём это в конкретные темы и форматы Reels.</p></div>
-      </div>
-      <div class="acc-item">
-        <button class="acc-q">Есть блог, но он не отражает меня<span class="plus">+</span></button>
-        <div class="acc-a"><p>Найдём, где ты начала играть роль и почему контент стал душным даже для тебя самой.</p></div>
-      </div>
-      <div class="acc-item">
-        <button class="acc-q">Боюсь камеры и не умею проявляться<span class="plus">+</span></button>
-        <div class="acc-a"><p>Помогу убрать лишнее напряжение вокруг съёмки и найти формат, в котором тебе самой будет нормально показывать себя.</p></div>
-      </div>
-      <div class="acc-item">
-        <button class="acc-q">Постоянно сравниваю себя с другими блогерами<span class="plus">+</span></button>
-        <div class="acc-a"><p>Разберём, почему ты всё время пытаешься догнать чужую подачу, и как найти собственную — вместо того чтобы быть копией человека, который живёт другую жизнь.</p></div>
-      </div>
-      <div class="acc-item">
-        <button class="acc-q">Не знаю, как сделать контент интересным<span class="plus">+</span></button>
-        <div class="acc-a"><p>Покажу, как находить сильные темы, личные истории, конфликты, триггеры и смыслы, чтобы ролики не выглядели как очередная лекция из интернета.</p></div>
-      </div>
-      <div class="acc-item">
-        <button class="acc-q">Reels набирают просмотры, но не приводят нужных людей<span class="plus">+</span></button>
-        <div class="acc-a"><p>Разберём, как сохранить живую и лёгкую подачу, но сделать её связанной с твоей основной темой и задачей блога.</p></div>
-      </div>
-      <div class="acc-item">
-        <button class="acc-q">Хочу зарабатывать через блог, но не хочу снова превращать его в душный экспертный аккаунт<span class="plus">+</span></button>
-        <div class="acc-a"><p>Покажу, как соединить личный контент, харизму, лайфстайл и экспертность так, чтобы блог не превращался в бесконечную продажу.</p></div>
-      </div>
-      <div class="acc-item">
-        <button class="acc-q">Не понимаю, как монетизировать то, что уже умею<span class="plus">+</span></button>
-        <div class="acc-a"><p>Помогу увидеть, какой опыт и знания можно превратить в продукт, услугу или понятное предложение для аудитории.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="about" id="about">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Обо мне</div>
-    </div>
-
-    <p class="about-highlight">Завела блог с нуля. На лёгком контенте, без душной экспертности, за 4 месяца набрала <span class="hl">4 000+ подписчиков</span>.</p>
-
-    <button class="about-toggle" id="aboutToggle">Нажми, чтобы узнать обо мне больше<span class="plus">+</span></button>
-
-    <div class="about-grid" id="aboutGrid">
-      <div class="about-row">
-        <div class="eyebrow">Коротко</div>
-        <div>
-          <p>Помогаю найти ту самую изюминку блога, ради которой подписываются, а также помогаю преодолеть страх, стеснение и свободно проявляться в блоге.</p>
-        </div>
-      </div>
-      <div class="about-row">
-        <div class="eyebrow">8 лет в онлайне</div>
-        <div>
-          <p>6 из них я провела за кадром: вела чужие бизнесы, помогала увеличивать доход предпринимателям. Ушла в свой экспертный блог и запуски своих продуктов. Но 2 года у меня ничего не получалось. Я проходила кучу обучений, дорогие наставничества, а результата не было. <strong>Не понимала почему, и гнобила себя, думала, что я просто плохой эксперт.</strong></p>
-        </div>
-      </div>
-      <div class="about-row">
-        <div class="eyebrow">Что мешало</div>
-        <div>
-          <p>Но дело было не в этом. Потому что о продвижении я знаю всё. Оказалось, я просто боялась заявить о себе настоящей и пряталась под маской «правильного эксперта». Копировала чужие форматы и подачу рилс.</p>
-          <p>Я боялась быть собой в собственном блоге, боялась, что меня осудят собственные подписчики, если я им открою свою истинную личность.</p>
-        </div>
-      </div>
-      <div class="about-row">
-        <div class="eyebrow">Что изменилось</div>
-        <div>
-          <p>Теперь на меня каждый день подписывается от 10 до 100 человек. А каждый пятый мой ролик залетает.</p>
-          <p>Я получаю тысячи комментариев от женщин, которые пишут, как хотят так же проявляться и быть такими же уверенными в кадре.</p>
-        </div>
-      </div>
-      <div class="about-row">
-        <div class="eyebrow">Сейчас</div>
-        <div>
-          <p>Я помогаю другим находить в себе этот огонь и перестать прятать себя. Начать проявляться в жизни и в блоге так, как им действительно хочется.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="feature">
-  <div class="feature-grid">
-    <div class="feature-photo img-reveal reveal">
-      <img src="assets/guzel-portrait-feature.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="Гузель Усманова в розовом свитере за столом">
-    </div>
-    <div class="feature-copy">
-      <blockquote>Я боялась заявить о себе настоящей и пряталась под маской <span class="hl">«правильного эксперта»</span>.</blockquote>
-      <cite>— Гузель, о собственном пути в блогинге</cite>
-      <a href="#about" class="feature-link">Читать мою историю <span class="arrow">→</span></a>
-    </div>
-  </div>
-</section>
-
-
-<section class="method">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Как я работаю</div>
-      <h2 class="section-title method-title">Сначала разбираемся <span class="hl">с тобой</span></h2>
-    </div>
-    <div class="method-cols">
-      <div>
-        <p>Я не выдаю тебе пачку шаблонов со словами «снимай вот эти 30 Reels». <span class="hl">Сначала мы разбираемся</span>: <span class="hl">что тебя реально цепляет</span>, что ты умеешь, через что ты прошла, о чём можешь говорить часами.</p>
-        <p>Что тебе хочется показывать людям. <span class="hl">Где ты сама себя тормозишь</span>. <span class="hl">Какая тема тебя зажигает</span>, а какая вызывает только желание закрыть Instagram.</p>
-      </div>
-      <div>
-        <p>Моя задача — не просто сказать тебе, что снять завтра. Моя задача сделать так, чтобы ты <span class="hl">сама начала понимать, что тебе снимать, зачем и почему это будут смотреть именно твои люди</span>.</p>
-        <p>Я соединяю две вещи: <span class="hl">твою настоящую личность и инструменты, которые реально работают</span>. Без необходимости выбирать <span class="hl">между «быть собой» и «зарабатывать»</span>.</p>
-      </div>
-    </div>
-    <div class="method-quote">Сейчас любую информацию можно получить за 2 минуты в <span class="hl">ChatGPT</span>. А вот твой внутренний огонь есть только у тебя, и его невозможно скопировать или нагуглить. Именно на это подписываются люди.</div>
-  </div>
-</section>
-
-<section class="pricing" id="format">
-  <div class="wrap">
-    <div class="section-head no-title">
-      <div class="eyebrow">Форматы работы</div>
-    </div>
-    <div class="price-grid">
-      <div class="price-card featured" id="club">
-        <div class="price-name">Клуб «Снимай легко»</div>
-        <div class="price-value">3 500 ₽</div>
-        <p class="price-desc">Для тех, кто хочет свободно проявляться в блоге, перестать стесняться себя, загоняться из-за чужого мнения и выйти из вечного цикла «начала, бросила, снова начала». Здесь ты найдёшь свой формат, научишься легко вести блог и получишь мощную поддержку единомышленников.</p>
-        <ul class="price-list">
-          <li>Больше уверенности в себе, свободы перед камерой и смелости реализовывать свои идеи.</li>
-          <li>Понимание, о чём снимать, как привлекать внимание, набирать подписчиков и зарабатывать на блоге.</li>
-          <li>Постоянно пополняющаяся обучающая база, 20 готовых заданий по Reels с примерами и новые идеи каждую неделю.</li>
-          <li>Прямые эфиры со мной каждые две недели, разборы Reels, работа над ошибками и моя обратная связь.</li>
-          <li>Подкасты, приглашённые эксперты, челленджи и работа с внутренними загонами.</li>
-          <li>Тёплое комьюнити единомышленников, где тебя поддержат и помогут реализовать идеи.</li>
-        </ul>
-        <a href="https://web.tribute.tg/s/19PL" target="_blank" rel="noopener" class="btn">Вступить в клуб</a>
-      </div>
-
-      <div class="price-card" id="roast">
-        <div class="price-name">Прожарка</div>
-        <div class="price-value">3 000 ₽</div>
-        <p class="price-desc">Для тех, кто устал топтаться на месте, снимать контент без результата и не понимает, что делает не так. Честный разбор твоего блога без прикрас и воды. Покажу, где ты косячишь, чего в упор не замечаешь и что конкретно нужно изменить.</p>
-        <ul class="price-list">
-          <li>Понимание своих слепых зон и ошибок, которые мешают твоему блогу расти.</li>
-          <li>Разбор контента, заголовков, подачи и оформления блога.</li>
-          <li>Анализ твоих действий: действительно ли то, что ты сейчас делаешь, ведёт тебя к желаемому результату.</li>
-          <li>Конкретные рекомендации, что убрать, что изменить и на чём сосредоточиться.</li>
-          <li>Чёткий пошаговый план действий, чтобы перестать тратить время на то, что не работает.</li>
-        </ul>
-        <a href="#apply" class="btn btn-ghost apply-link" data-tariff="Прожарка">Хочу на прожарку</a>
-      </div>
-
-      <div class="price-card">
-        <div class="price-tag">Глубокая работа</div>
-        <div class="price-name">Личная работа</div>
-        <div class="price-value">Предзапись</div>
-        <p class="price-desc">Индивидуальное сопровождение до результата — не курс с уроками, а возможность поработать со мной лично над твоей конкретной ситуацией. С моей поддержкой и обратной связью на каждом этапе.</p>
-        <ul class="price-list">
-          <li>Чёткое понимание своей изюминки, ценностей и характера, которые мгновенно выделят тебя среди тысяч безликих блогов</li>
-          <li>Избавление от страхов, стыда и неуверенности — ты начнёшь кайфовать от себя и легко говорить своим живым голосом</li>
-          <li>Минимум 30 снятых Reels, которые ты создашь вместе со мной: от идеи и сценария до съёмки и публикации. Больше никаких «не знаю, что снимать»</li>
-          <li>Своя рабочая система контента: поймёшь, какие темы, форматы и подача работают именно для тебя, и сможешь дальше самостоятельно создавать контент без вечного поиска идей и копирования чужих блогов</li>
-        </ul>
-        <a href="#apply" class="btn btn-ghost apply-link" data-tariff="Личная работа">Оставить заявку на личную работу</a>
-      </div>
-
-      <div class="price-card">
-        <div class="price-tag">Мини-продукт</div>
-        <div class="price-name">Практикум «Минимани»</div>
-        <div class="price-value">1 990 ₽</div>
-        <p class="price-desc">За 3 урока ты создашь свой простой мини-продукт и будешь продавать без личного участия и обратной связи.</p>
-        <ul class="price-list">
-          <li>Понятный и простой в создании инфопродукт, который люди захотят покупать без долгих раздумий и созвонов</li>
-          <li>Работающая автоворонка</li>
-          <li>Дополнительный пассивный доход от 30 000 рублей в месяц без твоего круглосуточного присутствия в блоге</li>
-          <li>Ты создаёшь воронку один раз и освобождаешь своё время для жизни</li>
-        </ul>
-        <a href="quiz.html" class="price-quiz-link">Не знаешь, какой продукт твой? Пройди тест <span class="arrow">→</span></a>
-        <a href="https://t.me/tribute/app?startapp=ep_zdhddnenKM8s2fEskyUS2qVe57WULqviNefLza9KueX1TiHgQ99" target="_blank" rel="noopener" class="btn btn-ghost">Купить доступ</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="cases" id="cases">
   <div class="wrap">
@@ -1145,6 +996,293 @@
       <button type="button" class="proof-close" aria-label="Закрыть">×</button>
       <img alt="">
     </dialog>
+  </div>
+</section>
+
+<section class="pricing" id="format">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Форматы работы</div>
+      <h2 class="section-title">Выбери, <span class="hl">с чего начать</span></h2>
+    </div>
+    <div class="svc-list">
+
+      <div class="svc-item featured" id="club">
+        <button type="button" class="svc-head" aria-expanded="false" aria-controls="svc-body-club">
+          <span class="svc-main">
+            <span class="svc-name">Клуб «Снимай легко»</span>
+            <span class="svc-line">Свобода в кадре, свой формат блога и поддержка единомышленников.</span>
+          </span>
+          <span class="svc-chev" aria-hidden="true"></span>
+        </button>
+        <div class="svc-actions">
+          <a href="https://web.tribute.tg/s/19PL" target="_blank" rel="noopener" class="btn svc-btn">Вступить · 3 500 ₽</a>
+        </div>
+        <div class="svc-body" id="svc-body-club">
+          <div class="svc-body-inner">
+            <p class="svc-desc">Для тех, кто хочет свободно проявляться в блоге, перестать стесняться себя, загоняться из-за чужого мнения и выйти из вечного цикла «начала, бросила, снова начала». Здесь ты найдёшь свой формат, научишься легко вести блог и получишь мощную поддержку единомышленников.</p>
+            <ul class="price-list">
+              <li>Больше уверенности в себе, свободы перед камерой и смелости реализовывать свои идеи.</li>
+              <li>Понимание, о чём снимать, как привлекать внимание, набирать подписчиков и зарабатывать на блоге.</li>
+              <li>Постоянно пополняющаяся обучающая база, 20 готовых заданий по Reels с примерами и новые идеи каждую неделю.</li>
+              <li>Прямые эфиры со мной каждые две недели, разборы Reels, работа над ошибками и моя обратная связь.</li>
+              <li>Подкасты, приглашённые эксперты, челленджи и работа с внутренними загонами.</li>
+              <li>Тёплое комьюнити единомышленников, где тебя поддержат и помогут реализовать идеи.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-item" id="roast">
+        <button type="button" class="svc-head" aria-expanded="false" aria-controls="svc-body-roast">
+          <span class="svc-main">
+            <span class="svc-name">Прожарка</span>
+            <span class="svc-line">Честный разбор блога: что мешает расти и что изменить в первую очередь.</span>
+          </span>
+          <span class="svc-chev" aria-hidden="true"></span>
+        </button>
+        <div class="svc-actions">
+          <a href="#apply" class="btn btn-ghost svc-btn apply-link" data-tariff="Прожарка">Хочу на прожарку · 3 000 ₽</a>
+        </div>
+        <div class="svc-body" id="svc-body-roast">
+          <div class="svc-body-inner">
+            <p class="svc-desc">Для тех, кто устал топтаться на месте, снимать контент без результата и не понимает, что делает не так. Честный разбор твоего блога без прикрас и воды. Покажу, где ты косячишь, чего в упор не замечаешь и что конкретно нужно изменить.</p>
+            <ul class="price-list">
+              <li>Понимание своих слепых зон и ошибок, которые мешают твоему блогу расти.</li>
+              <li>Разбор контента, заголовков, подачи и оформления блога.</li>
+              <li>Анализ твоих действий: действительно ли то, что ты сейчас делаешь, ведёт тебя к желаемому результату.</li>
+              <li>Конкретные рекомендации, что убрать, что изменить и на чём сосредоточиться.</li>
+              <li>Чёткий пошаговый план действий, чтобы перестать тратить время на то, что не работает.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-item" id="audit">
+        <button type="button" class="svc-head" aria-expanded="false" aria-controls="svc-body-audit">
+          <span class="svc-main">
+            <span class="svc-tag">2 часа · один на один</span>
+            <span class="svc-name">Глубокий аудит</span>
+            <span class="svc-line">Находим, почему блог не растёт, и собираем готовый план действий.</span>
+          </span>
+          <span class="svc-chev" aria-hidden="true"></span>
+        </button>
+        <div class="svc-actions">
+          <a href="#apply" class="btn btn-ghost svc-btn apply-link" data-tariff="Глубокий аудит">Записаться · 10 000 ₽</a>
+        </div>
+        <div class="svc-body" id="svc-body-audit">
+          <div class="svc-body-inner">
+            <p class="svc-desc">Ты уже прошла кучу обучений по продвижению, знаешь, что такое воронки, триггеры, хуки. В теории всё понятно, а как применить эти знания в своём блоге и в своей нише, ты до сих пор не понимаешь. Вроде всё делаешь правильно, а блог не растёт, рилсы не залетают, клиентов больше не становится.</p>
+            <p class="svc-desc">На глубоком аудите мы разберёмся, что конкретно будет работать в твоём случае.</p>
+            <p class="svc-desc"><strong>Что ты получишь:</strong></p>
+            <ul class="price-list">
+              <li>Понимание, почему твой блог до сих пор не растёт. Покажу то, чего ты сама в упор не замечаешь.</li>
+              <li>Подробный разбор твоих рилсов. На примерах покажу, что поменять в заголовках, сценариях и подаче.</li>
+              <li>Индивидуальную контент-стратегию и подборку тем для твоей ниши. Будешь знать, что снимать для охватов, привлечения подписчиков и продаж.</li>
+              <li>Схему продаж через блог под твои продукты и услуги. Разберёмся, куда вести людей с рилсов, какие воронки выстроить и через какой контент продавать.</li>
+              <li>Пошаговый план работы над блогом. Что менять в первую очередь, чем заняться дальше, а на что вообще перестать тратить своё время.</li>
+            </ul>
+            <p class="svc-note">После аудита ты получишь запись созвона и подробный письменный конспект со всеми рекомендациями, примерами и планом действий. Не придётся потом сидеть и вспоминать, что же мы там с тобой обсуждали.</p>
+            <p class="svc-note"><strong>Стоимость глубокого аудита: 10 000 ₽.</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-item" id="personal">
+        <button type="button" class="svc-head" aria-expanded="false" aria-controls="svc-body-personal">
+          <span class="svc-main">
+            <span class="svc-tag">Глубокая работа</span>
+            <span class="svc-name">Личная работа</span>
+            <span class="svc-line">Сопровождение до результата и минимум 30 Reels, снятых вместе.</span>
+          </span>
+          <span class="svc-chev" aria-hidden="true"></span>
+        </button>
+        <div class="svc-actions">
+          <a href="#apply" class="btn btn-ghost svc-btn apply-link" data-tariff="Личная работа">Предзапись</a>
+        </div>
+        <div class="svc-body" id="svc-body-personal">
+          <div class="svc-body-inner">
+            <p class="svc-desc">Индивидуальное сопровождение до результата — не курс с уроками, а возможность поработать со мной лично над твоей конкретной ситуацией. С моей поддержкой и обратной связью на каждом этапе.</p>
+            <ul class="price-list">
+              <li>Чёткое понимание своей изюминки, ценностей и характера, которые мгновенно выделят тебя среди тысяч безликих блогов.</li>
+              <li>Избавление от страхов, стыда и неуверенности — ты начнёшь кайфовать от себя и легко говорить своим живым голосом.</li>
+              <li>Минимум 30 снятых Reels, которые ты создашь вместе со мной: от идеи и сценария до съёмки и публикации. Больше никаких «не знаю, что снимать».</li>
+              <li>Своя рабочая система контента: поймёшь, какие темы, форматы и подача работают именно для тебя, и сможешь дальше самостоятельно создавать контент без вечного поиска идей и копирования чужих блогов.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-item" id="minimani">
+        <button type="button" class="svc-head" aria-expanded="false" aria-controls="svc-body-minimani">
+          <span class="svc-main">
+            <span class="svc-tag">Мини-продукт</span>
+            <span class="svc-name">Практикум «Минимани»</span>
+            <span class="svc-line">Простой мини-продукт и автоворонка за 3 урока.</span>
+          </span>
+          <span class="svc-chev" aria-hidden="true"></span>
+        </button>
+        <div class="svc-actions">
+          <a href="https://t.me/tribute/app?startapp=ep_zdhddnenKM8s2fEskyUS2qVe57WULqviNefLza9KueX1TiHgQ99" target="_blank" rel="noopener" class="btn btn-ghost svc-btn">Купить · 1 990 ₽</a>
+        </div>
+        <div class="svc-body" id="svc-body-minimani">
+          <div class="svc-body-inner">
+            <p class="svc-desc">За 3 урока ты создашь свой простой мини-продукт и будешь продавать без личного участия и обратной связи.</p>
+            <ul class="price-list">
+              <li>Понятный и простой в создании инфопродукт, который люди захотят покупать без долгих раздумий и созвонов.</li>
+              <li>Работающая автоворонка.</li>
+              <li>Дополнительный пассивный доход от 30 000 рублей в месяц без твоего круглосуточного присутствия в блоге.</li>
+              <li>Ты создаёшь воронку один раз и освобождаешь своё время для жизни.</li>
+            </ul>
+            <a href="quiz.html" class="price-quiz-link">Не знаешь, какой продукт твой? Пройди тест <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Тебе не нужно <span class="hl">становиться идеальной</span>, чтобы иметь право проявляться</h2>
+    <p>Именно твоя неидеальность делает тебя уникальной и настоящей.</p>
+  </div>
+</section>
+
+<section class="help">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">С чем ко мне можно прийти</div>
+      <h2 class="section-title">Если узнаёшь <span class="hl">себя:</span></h2>
+    </div>
+    <div class="acc" id="accordion">
+      <div class="acc-item open">
+        <button class="acc-q">Не понимаю, о чём вести блог<span class="plus">+</span></button>
+        <div class="acc-a"><p>Помогу найти центральную тему и то самое ядро, вокруг которого можно строить контент, а не каждый раз придумывать себя заново.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-q">Не понимаю, что снимать<span class="plus">+</span></button>
+        <div class="acc-a"><p>Разберём твою личность, опыт, интересы и сильные стороны и переведём это в конкретные темы и форматы Reels.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-q">Есть блог, но он не отражает меня<span class="plus">+</span></button>
+        <div class="acc-a"><p>Найдём, где ты начала играть роль и почему контент стал душным даже для тебя самой.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-q">Боюсь камеры и не умею проявляться<span class="plus">+</span></button>
+        <div class="acc-a"><p>Помогу убрать лишнее напряжение вокруг съёмки и найти формат, в котором тебе самой будет нормально показывать себя.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-q">Постоянно сравниваю себя с другими блогерами<span class="plus">+</span></button>
+        <div class="acc-a"><p>Разберём, почему ты всё время пытаешься догнать чужую подачу, и как найти собственную — вместо того чтобы быть копией человека, который живёт другую жизнь.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-q">Не знаю, как сделать контент интересным<span class="plus">+</span></button>
+        <div class="acc-a"><p>Покажу, как находить сильные темы, личные истории, конфликты, триггеры и смыслы, чтобы ролики не выглядели как очередная лекция из интернета.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-q">Reels набирают просмотры, но не приводят нужных людей<span class="plus">+</span></button>
+        <div class="acc-a"><p>Разберём, как сохранить живую и лёгкую подачу, но сделать её связанной с твоей основной темой и задачей блога.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-q">Хочу зарабатывать через блог, но не хочу снова превращать его в душный экспертный аккаунт<span class="plus">+</span></button>
+        <div class="acc-a"><p>Покажу, как соединить личный контент, харизму, лайфстайл и экспертность так, чтобы блог не превращался в бесконечную продажу.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-q">Не понимаю, как монетизировать то, что уже умею<span class="plus">+</span></button>
+        <div class="acc-a"><p>Помогу увидеть, какой опыт и знания можно превратить в продукт, услугу или понятное предложение для аудитории.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Обо мне</div>
+    </div>
+
+    <p class="about-highlight">Завела блог с нуля. На лёгком контенте, без душной экспертности, за 4 месяца набрала <span class="hl">4 000+ подписчиков</span>.</p>
+
+    <button class="about-toggle" id="aboutToggle">Нажми, чтобы узнать обо мне больше<span class="plus">+</span></button>
+
+    <div class="about-grid" id="aboutGrid">
+      <div class="about-row">
+        <div class="eyebrow">Коротко</div>
+        <div>
+          <p>Помогаю найти ту самую изюминку блога, ради которой подписываются, а также помогаю преодолеть страх, стеснение и свободно проявляться в блоге.</p>
+        </div>
+      </div>
+      <div class="about-row">
+        <div class="eyebrow">8 лет в онлайне</div>
+        <div>
+          <p>6 из них я провела за кадром: вела чужие бизнесы, помогала увеличивать доход предпринимателям. Ушла в свой экспертный блог и запуски своих продуктов. Но 2 года у меня ничего не получалось. Я проходила кучу обучений, дорогие наставничества, а результата не было. <strong>Не понимала почему, и гнобила себя, думала, что я просто плохой эксперт.</strong></p>
+        </div>
+      </div>
+      <div class="about-row">
+        <div class="eyebrow">Что мешало</div>
+        <div>
+          <p>Но дело было не в этом. Потому что о продвижении я знаю всё. Оказалось, я просто боялась заявить о себе настоящей и пряталась под маской «правильного эксперта». Копировала чужие форматы и подачу рилс.</p>
+          <p>Я боялась быть собой в собственном блоге, боялась, что меня осудят собственные подписчики, если я им открою свою истинную личность.</p>
+        </div>
+      </div>
+      <div class="about-row">
+        <div class="eyebrow">Что изменилось</div>
+        <div>
+          <p>Теперь на меня каждый день подписывается от 10 до 100 человек. А каждый пятый мой ролик залетает.</p>
+          <p>Я получаю тысячи комментариев от женщин, которые пишут, как хотят так же проявляться и быть такими же уверенными в кадре.</p>
+        </div>
+      </div>
+      <div class="about-row">
+        <div class="eyebrow">Сейчас</div>
+        <div>
+          <p>Я помогаю другим находить в себе этот огонь и перестать прятать себя. Начать проявляться в жизни и в блоге так, как им действительно хочется.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feature">
+  <div class="feature-grid">
+    <div class="feature-photo img-reveal reveal">
+      <img src="assets/guzel-portrait-feature.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="Гузель Усманова в розовом свитере за столом">
+    </div>
+    <div class="feature-copy">
+      <blockquote>Я боялась заявить о себе настоящей и пряталась под маской <span class="hl">«правильного эксперта»</span>.</blockquote>
+      <cite>— Гузель, о собственном пути в блогинге</cite>
+      <a href="#about" class="feature-link">Читать мою историю <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="method">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Как я работаю</div>
+      <h2 class="section-title method-title">Сначала разбираемся <span class="hl">с тобой</span></h2>
+    </div>
+    <div class="method-cols">
+      <div>
+        <p>Я не выдаю тебе пачку шаблонов со словами «снимай вот эти 30 Reels». <span class="hl">Сначала мы разбираемся</span>: <span class="hl">что тебя реально цепляет</span>, что ты умеешь, через что ты прошла, о чём можешь говорить часами.</p>
+        <p>Что тебе хочется показывать людям. <span class="hl">Где ты сама себя тормозишь</span>. <span class="hl">Какая тема тебя зажигает</span>, а какая вызывает только желание закрыть Instagram.</p>
+      </div>
+      <div>
+        <p>Моя задача — не просто сказать тебе, что снять завтра. Моя задача сделать так, чтобы ты <span class="hl">сама начала понимать, что тебе снимать, зачем и почему это будут смотреть именно твои люди</span>.</p>
+        <p>Я соединяю две вещи: <span class="hl">твою настоящую личность и инструменты, которые реально работают</span>. Без необходимости выбирать <span class="hl">между «быть собой» и «зарабатывать»</span>.</p>
+      </div>
+    </div>
+    <div class="method-quote">Сейчас любую информацию можно получить за 2 минуты в <span class="hl">ChatGPT</span>. А вот твой внутренний огонь есть только у тебя, и его невозможно скопировать или нагуглить. Именно на это подписываются люди.</div>
+  </div>
+</section>
+
+<section class="cases cases-more" id="cases-more">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Кейсы</div>
+      <h2 class="section-title">Результаты <span class="hl">в цифрах</span></h2>
+    </div>
     <article class="toy-result" aria-labelledby="toy-result-title">
       <h3 id="toy-result-title">Блог мастера игрушек</h3>
       <dl>
@@ -1278,6 +1416,7 @@
         <label for="applyTariff">Формат работы</label>
         <select id="applyTariff" name="tariff">
           <option>Прожарка</option>
+          <option>Глубокий аудит</option>
           <option>Личная работа</option>
           <option>Практикум «Минимани»</option>
         </select>
@@ -1324,7 +1463,7 @@
         <a href="https://www.instagram.com/usma.life" aria-label="Instagram" title="Instagram (укажи ссылку)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
         <a href="https://t.me/guzell_usmanova" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 4L2.5 11.5L9 13.5M21 4L17.5 20L9 13.5M21 4L9 13.5"/></svg></a>
         <a href="https://youtube.com/@guzellusmanova?si=rOwdILYZPqDv6gXV" aria-label="YouTube" title="YouTube (укажи ссылку)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5L15 12L10 14.5V9.5Z" fill="currentColor" stroke="none"/></svg></a>
-        <a href="http://www.tiktok.com/@guzellusmanova" aria-label="TikTok" title="TikTok (укажи ссылку)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5c.35 0 .68.04 1 .12"/><path d="M14 3c0 2.5 2 4.5 4.5 4.5"/></svg></a>
+        <a href="https://www.tiktok.com/@guzellusmanova" aria-label="TikTok" title="TikTok (укажи ссылку)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5c.35 0 .68.04 1 .12"/><path d="M14 3c0 2.5 2 4.5 4.5 4.5"/></svg></a>
       </div>
     </div>
 
@@ -1358,6 +1497,7 @@
 </script>
 
 <script>
+
   const TG_BOT_TOKEN = '8059900331:AAE7xTzJRbvvMGZQlWNeOw6XXJaDlPkUf7g';
   const TG_CHAT_ID = '565012705';
 
@@ -1373,6 +1513,28 @@
       body.style.maxHeight = body.scrollHeight + 'px';
     }
   }
+
+  // Services accordion
+  (function(){
+    const items=[...document.querySelectorAll('.svc-item')];
+    function setOpen(item,open){
+      const body=item.querySelector('.svc-body');
+      item.classList.toggle('open',open);
+      item.querySelector('.svc-head').setAttribute('aria-expanded',String(open));
+      body.style.maxHeight=open?body.scrollHeight+'px':null;
+    }
+    items.forEach(item=>{
+      item.querySelector('.svc-head').addEventListener('click',()=>setOpen(item,!item.classList.contains('open')));
+    });
+    window.addEventListener('resize',()=>items.forEach(i=>{if(i.classList.contains('open')){const b=i.querySelector('.svc-body');b.style.maxHeight=b.scrollHeight+'px';}}));
+    function openFromHash(){
+      const id=location.hash.slice(1);
+      const item=id&&document.getElementById(id);
+      if(item&&item.classList.contains('svc-item'))setOpen(item,true);
+    }
+    window.addEventListener('hashchange',openFromHash);
+    openFromHash();
+  })();
 
   document.querySelectorAll('.apply-link').forEach(link=>{
     link.addEventListener('click', ()=>{
@@ -1517,7 +1679,7 @@
   }
 
   // Scroll reveal
-  const revealSelectors = '.section-head, .about-lead, .about-highlight, .about-toggle, .about-row, .feature-copy blockquote, .feature-copy cite, .feature-link, .whofor-item, .acc-item, .method-flow, .method-cols > div, .method-quote, .price-card, .final h2, .final p, .final .btn, .img-reveal, .case-card, .apply-form, .apply-note';
+  const revealSelectors = '.section-head, .about-lead, .about-highlight, .about-toggle, .about-row, .feature-copy blockquote, .feature-copy cite, .feature-link, .whofor-item, .acc-item, .method-flow, .method-cols > div, .method-quote, .svc-item, .final h2, .final p, .final .btn, .img-reveal, .case-card, .apply-form, .apply-note';
   const revealEls = document.querySelectorAll(revealSelectors);
   revealEls.forEach(el=>el.classList.add('reveal'));
   if(reduceMotion){
